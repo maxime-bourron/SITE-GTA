@@ -2,15 +2,30 @@
 
 namespace App\Controller;
 
+use App\Repository\Task;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
+/**
+ * This class makes it possible to manage routes and link a model with its view for tasks.
+ */
 final class TaskController extends AbstractController
 {
+    /**
+     * Route for the task list page.
+     * @param Task $task request the task model
+     * @return Response returns the page with the data
+     */
     #[Route('/task', name: 'app_task')]
-    public function index(): Response
+    public function index(Task $task): Response
     {
-        return $this->render('task/index.html.twig');
+        // Request the task recovery function from the model.
+        $tasksList = $task->readAllTasks();
+
+        // Returns the data to the template for display.
+        return $this->render('task/index.html.twig', [
+            'tasks' => $tasksList,
+        ]);
     }
 }

@@ -3,5 +3,43 @@
 {% block title %}GTA - Tâches{% endblock %}
 
 {% block body %}
+
 <h1>Tâches</h1>
+
+<a href="#" class="bouton">Ajouter une tâche</a>
+
+<form action="#" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer les tâches sélectionnées ?');">
+    <table>
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Titre</th>
+                <th>Description</th>
+                <th>Statut</th>
+                <th>User Story</th>
+                <th>Sprint</th>
+                <th>Sélectionner</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+                <tr>
+                    <td>{{ task.id_task }}</td>
+                    <td>{{ task.title }}</td>
+                    <td>{{ task.description ?? 'Aucune' }}</td>
+                    <td>{{ task.status }}</td>
+                    <td>{{ task.description_user_story ?? 'Aucune' }}</td>
+                    <td>{{ task.name ?? 'Aucun' }}</td>
+                    <td><input type="checkbox" name="tasks_ids[]" value="{{ task.id_task }}"></td>
+                    <td>
+                        <a href="#" class="bouton action">Modifier</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <button type="submit" class="bouton">Supprimer les tâches sélectionnés</button>
+</form>
+
 {% endblock %}
