@@ -3,5 +3,35 @@
 {% block title %}GTA - User stories{% endblock %}
 
 {% block body %}
+
 <h1>User stories</h1>
+
+<a href="#" class="bouton">Ajouter une user story</a>
+
+<form action="#" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer les user stories sélectionnées ?');">
+    <table>
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Description</th>
+                <th>Sélectionner</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for userStory in userStories %}
+                <tr>
+                    <td>{{ userStory.id_user_story }}</td>
+                    <td>{{ userStory.description }}</td>
+                    <td><input type="checkbox" name="user_stories_ids[]" value="{{ userStory.id_user_story }}"></td>
+                    <td>
+                        <a href="#" class="bouton action">Modifier</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <button type="submit" class="bouton">Supprimer les user stories sélectionnées</button>
+</form>
+
 {% endblock %}
