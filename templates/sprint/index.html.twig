@@ -3,5 +3,42 @@
 {% block title %}GTA - Sprints{% endblock %}
 
 {% block body %}
+
 <h1>Sprints</h1>
+
+<a href="#" class="bouton">Ajouter un sprint</a>
+
+<form action="#" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir archiver les sprints sélectionnés ?');">
+    <table>
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Nom</th>
+                <th>Date de début</th>
+                <th>Date de fin</th>
+                <th>Archivé</th>
+                <th>Sélectionner</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sprint in sprints %}
+                <tr>
+                    <td>{{ sprint.id_sprint }}</td>
+                    <td>{{ sprint.name }}</td>
+                    <td>{{ sprint.start_date|date('d/m/Y') }}</td>
+                    <td>{{ sprint.end_date|date('d/m/Y') }}</td>
+                    <td>{% if sprint.is_archived == "0" %} Non {% else %} Oui {% endif %}</td>
+                    <td><input type="checkbox" name="sprints_ids[]" value="{{ sprint.id_sprint }}"></td>
+                    <td>
+                        <a href="#" class="bouton action">Modifier</a>
+                        <a href="#" class="bouton action">Workflow</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <button type="submit" class="bouton">Archiver les sprints sélectionnés</button>
+</form>
+
 {% endblock %}
