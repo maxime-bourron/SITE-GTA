@@ -6,7 +6,7 @@
 
 <h1>Sprints</h1>
 
-<a href="#" class="bouton">Ajouter un sprint</a>
+<a href="#" class="btn">Ajouter un sprint</a>
 
 <form action="#" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir archiver les sprints sélectionnés ?');">
     <table>
@@ -31,14 +31,14 @@
                     <td>{% if sprint.is_archived == "0" %} Non {% else %} Oui {% endif %}</td>
                     <td><input type="checkbox" name="sprints_ids[]" value="{{ sprint.id_sprint }}"></td>
                     <td>
-                        <a href="#" class="bouton action">Modifier</a>
-                        <a href="#" class="bouton action">Workflow</a>
+                        <a href="#" class="btn action">Modifier</a>
+                        <a href="#" class="btn action">Workflow</a>
                     </td>
                 </tr>
             {% endfor %}
         </tbody>
     </table>
-    <button type="submit" class="bouton">Archiver les sprints sélectionnés</button>
+    <button type="submit" class="btn">Archiver les sprints sélectionnés</button>
 </form>
 
 {% endblock %}

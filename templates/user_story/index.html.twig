@@ -6,7 +6,7 @@
 
 <h1>User stories</h1>
 
-<a href="#" class="bouton">Ajouter une user story</a>
+<a href="#" class="btn">Ajouter une user story</a>
 
 <form action="#" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer les user stories sélectionnées ?');">
     <table>
@@ -25,13 +25,13 @@
                     <td>{{ userStory.description }}</td>
                     <td><input type="checkbox" name="user_stories_ids[]" value="{{ userStory.id_user_story }}"></td>
                     <td>
-                        <a href="#" class="bouton action">Modifier</a>
+                        <a href="#" class="btn action">Modifier</a>
                     </td>
                 </tr>
             {% endfor %}
         </tbody>
     </table>
-    <button type="submit" class="bouton">Supprimer les user stories sélectionnées</button>
+    <button type="submit" class="btn">Supprimer les user stories sélectionnées</button>
 </form>
 
 {% endblock %}
