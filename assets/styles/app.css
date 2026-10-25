@@ -1,3 +1,168 @@
+/* ============================== BASE ============================== */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: skyblue;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    font-family: Inter, Arial, sans-serif;
+    color: #382A2A;
+    background-color: #ffffff;
+}
+
+h1 {
+    margin: 10px 0;
+}
+
+
+/* ============================== NAVBAR ============================== */
+header {
+    background-color: #EEDADA;
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+}
+
+.navbar a {
+    padding: 5px 10px;
+    border-radius: 4px;
+
+    color: #382A2A;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.navbar a:hover {
+    background-color: #dbc8c8;
+}
+
+
+/* ============================== CONTENT ============================== */
+.content {
+    display: flex;
+    padding: 20px 70px;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex: 1 0 0;
+}
+
+form {
+    display: flex;
+    padding: 10px 40px;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+}
+
+
+/* ============================== TABLE ============================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+tr {
+    border-bottom: 1px solid #dfdede;
+}
+
+th {
+    background-color: #EEDADA;
+    color: #000000;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+tr:hover {
+    background-color: #f1f2f6;
+}
+
+td:last-child a {
+    margin: 2px 0;
+}
+
+
+/* ============================== FIELDS ============================== */
+label {
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+input[type="email"],
+select,
+textarea {
+    max-width: 300px;
+    width: 100%;
+    padding: 10px;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+
+/* ============================== BUTTONS ============================== */
+.btn {
+    display: inline-flex;
+    padding: 5px 10px;
+    justify-content: center;
+    align-items: center;
+
+    border: none;
+    border-radius: 4px;
+    background: #EEDADA;
+
+    color: #382A2A;
+    font-family: inherit;
+    font-size: 20px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #dbc8c8;
+    color: #382A2A;
+}
+
+.action {
+    font-size: 15px;
+}
+
+
+/* ============================== FOOTER ============================== */
+footer {
+    padding: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.copyright p {
+    margin: 0;
 }

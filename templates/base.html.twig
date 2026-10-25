@@ -21,17 +21,18 @@
     </head>
     <body>
         <header>
-            <nav>
+            <nav class="navbar">
                 <a href="{{ path('app_sprint') }}">Sprints</a>
                 <a href="{{ path('app_task') }}">Tâches</a>
                 <a href="{{ path('app_user_story') }}">User stories</a>
             </nav>
         </header>
 
-        {% block body %}{% endblock %}
+        <main class="content">
+            {% block body %}{% endblock %}
+        </main>
 
         <footer>
-            <div class="line"></div>
             <div class="copyright">
                 <p>&copy; 2026 - Site GTA. Tous droits réservés.</p>
             </div>
