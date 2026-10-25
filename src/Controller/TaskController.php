@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Repository\Task;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
@@ -12,6 +13,28 @@ use Symfony\Component\Routing\Attribute\Route;
  */
 final class TaskController extends AbstractController
 {
+    // ============================== CREATE ==============================
+    /**
+     * Route for the create task page.
+     * @param Request $request object that allows you to retrieve an HTTP request
+     * @param Task $task request the task model
+     * @return Response returns the page with the data
+     */
+    #[Route('/task/create', name: 'app_task_create')]
+    public function create(Request $request, Task $task): Response
+    {
+        if ($request->isMethod('POST')) {
+            $task->createTask($request->request->all());
+            return $this->redirectToRoute('app_task');
+        }
+
+        return $this->render('task/create.html.twig', [
+            'statuses' => $task->readAllStatuses()
+        ]);
+    }
+
+
+    // ============================== READ ==============================
     /**
      * Route for the task list page.
      * @param Task $task request the task model

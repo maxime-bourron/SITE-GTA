@@ -20,7 +20,27 @@ class Task
         $this->database = $database;
     }
 
+    // ============================== CREATE ==============================
+    /**
+     * Function that allows for the creation of a task.
+     * @param array $data retrieve the form data
+     * @return bool returns whether the query was successful.
+     */
+    public function createTask(array $data): bool
+    {
+        // Prepare the query
+        $stmt = $this->database->getPdo()->prepare("INSERT INTO tp6_task (title, description, status) VALUES (:title, :description, :status)");
 
+        // Add the retrieved data to the query
+        return $stmt->execute([
+            'title'=> $data['title'],
+            'description'=> $data['description'] ?: null,
+            'status'=> $data['status'] ?: 'Nouveau'
+        ]);
+    }
+
+
+    // ============================== READ ==============================
     /**
      * Function that retrieves all tasks and information.
      * @return array returns the array of task values
@@ -40,5 +60,21 @@ class Task
                                                   ORDER BY id_task ASC");
 
         return $stmt->fetchAll();
+    }
+
+    /**
+     * Function that retrieves all task statuses.
+     * @return array returns the array of status values
+     */
+    public function readAllStatuses(): array
+    {
+        $stmt = $this->database->getPdo()->query("SHOW COLUMNS FROM tp6_task LIKE 'status'");
+        $type = $stmt->fetch()['Type'];
+
+        // Remove "enum(", ")" and the quotes
+        $values = str_replace(["enum(", ")", "'"], "", $type);
+
+        // Split on commas
+        return explode(",", $values);
     }
 }

@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}GTA - Ajouter une tâche{% endblock %}
+
+{% block body %}
+
+<h1>Ajouter une tâche</h1>
+
+<form action="{{ path('app_task_create') }}" method="POST">
+    <label for="title">Titre :</label>
+    <input type="text" name="title" id="title" required>
+
+    <label for="description">Description :</label>
+    <textarea name="description" id="description"></textarea>
+
+    <label for="status">Statut :</label>
+    <select name="status" id="status">
+        <option value="">Sélectionnez un statut</option>
+        {% for status in statuses %}
+            <option value="{{ status }}">
+                {{ status }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" class="bouton">
+        Ajouter la tâche
+    </button>
+</form>
+
+<a href="{{ path('app_task') }}" class="bouton">Retour</a>
+
+{% endblock %}
