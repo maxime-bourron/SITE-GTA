@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Repository\Sprint;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
@@ -12,6 +13,26 @@ use Symfony\Component\Routing\Attribute\Route;
  */
 final class SprintController extends AbstractController
 {
+    // ============================== CREATE ==============================
+    /**
+     * Route for the create sprint page.
+     * @param Request $request object that allows you to retrieve an HTTP request
+     * @param Sprint $sprint request the sprint model
+     * @return Response returns the page with the data
+     */
+    #[Route('/sprint/create', name: 'app_sprint_create')]
+    public function create(Request $request, Sprint $sprint): Response
+    {
+        if ($request->isMethod('POST')) {
+            $sprint->createSprint($request->request->all());
+            return $this->redirectToRoute('app_sprint');
+        }
+
+        return $this->render('sprint/create.html.twig');
+    }
+
+
+    // ============================== READ ==============================
     /**
      * Route for the sprint list page.
      * @param Sprint $sprint request the sprint model

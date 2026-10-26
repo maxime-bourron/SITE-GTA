@@ -20,7 +20,27 @@ class Sprint
         $this->database = $database;
     }
 
+    // ============================== CREATE ==============================
+    /**
+     * Function that allows for the creation of a sprint.
+     * @param array $data retrieve the form data
+     * @return bool returns whether the query was successful.
+     */
+    public function createSprint(array $data): bool
+    {
+        // Prepare the query
+        $stmt = $this->database->getPdo()->prepare("INSERT INTO tp6_sprint (name, start_date, end_date) VALUES (:name, :start_date, :end_date)");
 
+        // Add the retrieved data to the query
+        return $stmt->execute([
+            'name'=> $data['name'],
+            'start_date'=> $data['start_date'],
+            'end_date'=> $data['end_date']
+        ]);
+    }
+
+
+    // ============================== READ ==============================
     /**
      * Function that retrieves all sprints and information.
      * @return array returns the array of sprint values

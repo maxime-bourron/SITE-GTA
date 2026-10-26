@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}GTA - Ajouter un sprint{% endblock %}
+
+{% block body %}
+
+<h1>Ajouter un sprint</h1>
+
+<form action="{{ path('app_sprint_create') }}" method="POST">
+    <label for="name">Nom :</label>
+    <input type="text" name="name" id="name" required>
+
+    <label for="start_date">Date de début :</label>
+    <input type="date" name="start_date" id="start_date" required>
+
+    <label for="end_date">Date de fin :</label>
+    <input type="date" name="end_date" id="end_date" required>
+
+    <button type="submit" class="btn">
+        Ajouter le sprint
+    </button>
+</form>
+
+<a href="{{ path('app_sprint') }}" class="btn">Retour</a>
+
+{% endblock %}
