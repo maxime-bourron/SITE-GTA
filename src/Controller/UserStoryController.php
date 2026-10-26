@@ -49,4 +49,19 @@ final class UserStoryController extends AbstractController
             'userStories' => $userStoriesList,
         ]);
     }
+
+
+    // ============================== DELETE ==============================
+    /**
+     * Route for deleting user stories.
+     * @param Request $request object that allows you to retrieve an HTTP request
+     * @param UserStory $userStory request the user story model
+     * @return Response redirects to the home page
+     */
+    #[Route('/user_story/delete', name: 'app_user_story_delete', methods: ['POST'])]
+    public function delete(Request $request, UserStory $userStory): Response
+    {
+        $userStory->deleteUserStories($request->request->all('user_stories_ids'));
+        return $this->redirectToRoute('app_user_story');
+    }
 }

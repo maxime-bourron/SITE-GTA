@@ -8,7 +8,7 @@
 
 <a href="{{ path('app_user_story_create') }}" class="btn">Ajouter une user story</a>
 
-<form action="#" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer les user stories sélectionnées ?');">
+<form action="{{ path('app_user_story_delete') }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer les user stories sélectionnées ?');">
     <table>
         <thead>
             <tr>

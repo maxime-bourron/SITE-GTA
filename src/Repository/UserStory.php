@@ -52,4 +52,22 @@ class UserStory
 
         return $stmt->fetchAll();
     }
+
+
+    // ============================== DELETE ==============================
+    /**
+     * Function that allows for the deletion of a user story.
+     * @param array $ids retrieve the list of selected IDs
+     * @return bool returns whether the query was successful.
+     */
+    public function deleteUserStories(array $ids): bool
+    {
+        if (empty($ids)) return false;
+
+        $in = implode(',', array_fill(0, count($ids), '?'));
+        $stmt = $this->database->getPdo()->prepare("UPDATE tp6_task SET id_user_story = NULL WHERE id_user_story IN ($in)");
+        $stmt->execute($ids);
+        $stmt = $this->database->getPdo()->prepare("DELETE FROM tp6_user_story WHERE id_user_story IN ($in)");
+        return $stmt->execute($ids);
+    }
 }

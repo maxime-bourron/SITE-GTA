@@ -55,7 +55,7 @@ final class TaskController extends AbstractController
 
     // ============================== DELETE ==============================
     /**
-     * Route for the deleting tasks.
+     * Route for deleting tasks.
      * @param Request $request object that allows you to retrieve an HTTP request
      * @param Task $task request the task model
      * @return Response redirects to the home page
