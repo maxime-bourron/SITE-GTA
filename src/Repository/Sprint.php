@@ -54,4 +54,20 @@ class Sprint
 
         return $stmt->fetchAll();
     }
+
+
+    // ============================== ARCHIVE ==============================
+    /**
+     * Function that allows a sprint to be archived.
+     * @param array $ids retrieve the list of selected IDs
+     * @return bool returns whether the query was successful.
+     */
+    public function archiveSprints(array $ids): bool
+    {
+        if (empty($ids)) return false;
+
+        $in = implode(',', array_fill(0, count($ids), '?'));
+        $stmt = $this->database->getPdo()->prepare("UPDATE tp6_sprint SET is_archived = 1 WHERE id_sprint IN ($in)");
+        return $stmt->execute($ids);
+    }
 }

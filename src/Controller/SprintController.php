@@ -49,4 +49,19 @@ final class SprintController extends AbstractController
             'sprints' => $sprintsList,
         ]);
     }
+
+
+    // ============================== ARCHIVE ==============================
+    /**
+     * Route for sprints archiving.
+     * @param Request $request object that allows you to retrieve an HTTP request
+     * @param Sprint $sprint request the sprint model
+     * @return Response redirects to the home page
+     */
+    #[Route('/sprint/archive', name: 'app_sprint_archive', methods: ['POST'])]
+    public function archive(Request $request, Sprint $sprint): Response
+    {
+        $sprint->archiveSprints($request->request->all('sprints_ids'));
+        return $this->redirectToRoute('app_sprint');
+    }
 }
