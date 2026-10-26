@@ -51,4 +51,19 @@ final class TaskController extends AbstractController
             'tasks' => $tasksList,
         ]);
     }
+
+
+    // ============================== DELETE ==============================
+    /**
+     * Route for the deleting tasks.
+     * @param Request $request object that allows you to retrieve an HTTP request
+     * @param Task $task request the task model
+     * @return Response redirects to the home page
+     */
+    #[Route('/task/delete', name: 'app_task_delete', methods: ['POST'])]
+    public function delete(Request $request, Task $task): Response
+    {
+        $task->deleteTasks($request->request->all('tasks_ids'));
+        return $this->redirectToRoute('app_task');
+    }
 }

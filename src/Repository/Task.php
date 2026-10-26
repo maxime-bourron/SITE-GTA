@@ -78,4 +78,22 @@ class Task
         // Split on commas
         return explode(",", $values);
     }
+
+
+    // ============================== DELETE ==============================
+    /**
+     * Function that allows for the deletion of a task.
+     * @param array $ids retrieve the list of selected IDs
+     * @return bool returns whether the query was successful.
+     */
+    public function deleteTasks(array $ids): bool
+    {
+        if (empty($ids)) return false;
+
+        $in = implode(',', array_fill(0, count($ids), '?'));
+        $stmt = $this->database->getPdo()->prepare("DELETE FROM tp6_task_resource WHERE id_task IN ($in)");
+        $stmt->execute($ids);
+        $stmt = $this->database->getPdo()->prepare("DELETE FROM tp6_task WHERE id_task IN ($in)");
+        return $stmt->execute($ids);
+    }
 }

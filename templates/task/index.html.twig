@@ -8,7 +8,7 @@
 
 <a href="{{ path('app_task_create') }}" class="btn">Ajouter une tâche</a>
 
-<form action="#" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer les tâches sélectionnées ?');">
+<form action="{{ path('app_task_delete') }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer les tâches sélectionnées ?');">
     <table>
         <thead>
             <tr>
