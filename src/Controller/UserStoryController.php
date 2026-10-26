@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Repository\UserStory;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
@@ -12,6 +13,26 @@ use Symfony\Component\Routing\Attribute\Route;
  */
 final class UserStoryController extends AbstractController
 {
+    // ============================== CREATE ==============================
+    /**
+     * Route for the create user story page.
+     * @param Request $request object that allows you to retrieve an HTTP request
+     * @param UserStory $userStory request the user story model
+     * @return Response returns the page with the data
+     */
+    #[Route('/user_story/create', name: 'app_user_story_create')]
+    public function create(Request $request, UserStory $userStory): Response
+    {
+        if ($request->isMethod('POST')) {
+            $userStory->createUserStory($request->request->all());
+            return $this->redirectToRoute('app_user_story');
+        }
+
+        return $this->render('user_story/create.html.twig');
+    }
+
+
+    // ============================== READ ==============================
     /**
      * Route for the user story list page.
      * @param UserStory $userStory request the user story model

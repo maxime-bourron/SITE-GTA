@@ -21,6 +21,25 @@ class UserStory
     }
 
 
+    // ============================== CREATE ==============================
+    /**
+     * Function that allows for the creation of a user story.
+     * @param array $data retrieve the form data
+     * @return bool returns whether the query was successful.
+     */
+    public function createUserStory(array $data): bool
+    {
+        // Prepare the query
+        $stmt = $this->database->getPdo()->prepare("INSERT INTO tp6_user_story (description) VALUES (:description)");
+
+        // Add the retrieved data to the query
+        return $stmt->execute([
+            'description'=> $data['description']
+        ]);
+    }
+
+
+    // ============================== READ ==============================
     /**
      * Function that retrieves all user stories and information.
      * @return array returns the array of user story values

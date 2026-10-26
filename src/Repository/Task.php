@@ -20,6 +20,7 @@ class Task
         $this->database = $database;
     }
 
+
     // ============================== CREATE ==============================
     /**
      * Function that allows for the creation of a task.

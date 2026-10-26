@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}GTA - Ajouter une user story{% endblock %}
+
+{% block body %}
+
+<h1>Ajouter une user story</h1>
+
+<form action="{{ path('app_user_story_create') }}" method="POST">
+    <label for="description">Description :</label>
+    <textarea name="description" id="description"></textarea>
+
+    <button type="submit" class="btn">
+        Ajouter la user story
+    </button>
+</form>
+
+<a href="{{ path('app_user_story') }}" class="btn">Retour</a>
+
+{% endblock %}
