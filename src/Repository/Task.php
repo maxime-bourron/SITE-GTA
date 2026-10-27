@@ -64,6 +64,19 @@ class Task
     }
 
     /**
+     * Function that retrieves task and information.
+     * @param int $id retrieve the selected ID to be modified
+     * @return array returns the array of task values
+     */
+    public function readTask(int $id): array
+    {
+        $stmt = $this->database->getPdo()->prepare('SELECT * FROM tp6_task WHERE id_task = :id');
+        $stmt->execute(['id' => $id]);
+
+        return $stmt->fetch();
+    }
+
+    /**
      * Function that retrieves all task statuses.
      * @return array returns the array of status values
      */
@@ -77,6 +90,25 @@ class Task
 
         // Split on commas
         return explode(",", $values);
+    }
+
+
+    // ============================== UPDATE ==============================
+    /**
+     * Function that allows for the update of a task.
+     * @param array $data retrieve the form data
+     * @return bool returns whether the query was successful.
+     */
+    public function updateTask(array $data): bool
+    {
+        $stmt = $this->database->getPdo()->prepare("UPDATE tp6_task SET title = :title, description = :description, status = :status WHERE id_task = :id_task");
+
+        return $stmt->execute([
+            'title'=> $data['title'],
+            'description'=> $data['description'] ?: null,
+            'status'=> $data['status'],
+            'id_task'=> $data['id']
+        ]);
     }
 
 

@@ -53,6 +53,30 @@ final class TaskController extends AbstractController
     }
 
 
+    // ============================== UPDATE ==============================
+    /**
+     * Route for the task update page.
+     * @param int $id retrieve the selected ID to be modified
+     * @param Request $request object that allows you to retrieve an HTTP request
+     * @param Task $task request the task model
+     * @return Response returns the page with the data
+     */
+    #[Route('/task/update/{id}', name: 'app_task_update')]
+    public function update(int $id, Request $request, Task $task): Response
+    {
+        if ($request->isMethod('POST')) {
+            $task->updateTask($request->request->all());
+            return $this->redirectToRoute('app_task');
+        }
+
+        $taskInfo = $task->readTask($id);
+        return $this->render('task/update.html.twig', [
+            'task' => $taskInfo,
+            'statuses' => $task->readAllStatuses()
+        ]);
+    }
+
+
     // ============================== DELETE ==============================
     /**
      * Route for deleting tasks.
