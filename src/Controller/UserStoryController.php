@@ -51,6 +51,29 @@ final class UserStoryController extends AbstractController
     }
 
 
+    // ============================== UPDATE ==============================
+    /**
+     * Route for the user story update page.
+     * @param int $id retrieve the selected ID to be modified
+     * @param Request $request object that allows you to retrieve an HTTP request
+     * @param UserStory $userStory request the user story model
+     * @return Response returns the page with the data
+     */
+    #[Route('/user_story/update/{id}', name: 'app_user_story_update')]
+    public function update(int $id, Request $request, UserStory $userStory): Response
+    {
+        if ($request->isMethod('POST')) {
+            $userStory->updateUserStory($request->request->all());
+            return $this->redirectToRoute('app_user_story');
+        }
+
+        $userStoryInfo = $userStory->readUserStory($id);
+        return $this->render('user_story/update.html.twig', [
+            'userStory' => $userStoryInfo
+        ]);
+    }
+
+
     // ============================== DELETE ==============================
     /**
      * Route for deleting user stories.

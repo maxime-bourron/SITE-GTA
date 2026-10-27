@@ -25,7 +25,7 @@
                     <td>{{ userStory.description }}</td>
                     <td><input type="checkbox" name="user_stories_ids[]" value="{{ userStory.id_user_story }}"></td>
                     <td>
-                        <a href="#" class="btn action">Modifier</a>
+                        <a href="{{ path('app_user_story_update', {'id': userStory.id_user_story}) }}" class="btn action">Modifier</a>
                     </td>
                 </tr>
             {% endfor %}

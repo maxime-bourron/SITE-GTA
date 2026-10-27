@@ -53,6 +53,36 @@ class UserStory
         return $stmt->fetchAll();
     }
 
+    /**
+     * Function that retrieves user story and information.
+     * @param int $id retrieve the selected ID to be modified
+     * @return array returns the array of user story values
+     */
+    public function readUserStory(int $id): array
+    {
+        $stmt = $this->database->getPdo()->prepare('SELECT * FROM tp6_user_story WHERE id_user_story = :id');
+        $stmt->execute(['id' => $id]);
+
+        return $stmt->fetch();
+    }
+
+
+    // ============================== UPDATE ==============================
+    /**
+     * Function that allows for the update of a user story.
+     * @param array $data retrieve the form data
+     * @return bool returns whether the query was successful.
+     */
+    public function updateUserStory(array $data): bool
+    {
+        $stmt = $this->database->getPdo()->prepare("UPDATE tp6_user_story SET description = :description WHERE id_user_story = :id_user_story");
+
+        return $stmt->execute([
+            'description'=> $data['description'],
+            'id_user_story'=> $data['id']
+        ]);
+    }
+
 
     // ============================== DELETE ==============================
     /**

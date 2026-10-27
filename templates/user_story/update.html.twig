@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}GTA - Modifier une user story{% endblock %}
+
+{% block body %}
+
+<h1>Modifier une user story</h1>
+
+<form action="{{ path('app_user_story_update', { 'id': userStory.id_user_story }) }}" method="POST">
+    <input type="hidden" name="id" value="{{ userStory.id_user_story }}">
+
+    <label for="description">Description :</label>
+    <textarea name="description" id="description" required>{{ userStory.description }}</textarea>
+
+    <button type="submit" class="btn">
+        Modifier la user story
+    </button>
+</form>
+
+<a href="{{ path('app_user_story') }}" class="btn">Retour</a>
+
+{% endblock %}
