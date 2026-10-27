@@ -40,6 +40,31 @@ class Task
         ]);
     }
 
+    /**
+     * Function that allows resources to be assigned to a task.
+     * @param array $data retrieve the form data
+     * @param array $ids retrieve the list of selected IDs
+     * @return bool returns whether the query was successful.
+     */
+    public function assignResources(array $data, array $ids): bool
+    {
+        $stmt = $this->database->getPdo()->prepare("DELETE FROM tp6_task_resource WHERE id_task = :id_task");
+        $stmt->execute([
+            'id_task'=> $data['id']
+        ]);
+
+        if (empty($ids)) return true;
+
+        $stmt = $this->database->getPdo()->prepare("INSERT INTO tp6_task_resource (id_task, id_resource) VALUES (:id_task, :id_resource)");
+        foreach ($ids as $id) {
+            $stmt->execute([
+                'id_task'=> $data['id'],
+                'id_resource'=> $id
+            ]);
+        }
+        return true;
+    }
+
 
     // ============================== READ ==============================
     /**
@@ -90,6 +115,19 @@ class Task
 
         // Split on commas
         return explode(",", $values);
+    }
+
+    /**
+     * Function that retrieves all resources.
+     * @return array returns the array of resources values
+     */
+    public function readAllResources(): array
+    {
+        $stmt = $this->database->getPdo()->query("SELECT *
+                                                  FROM tp6_resource
+                                                  ORDER BY id_resource ASC");
+
+        return $stmt->fetchAll();
     }
 
 

@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}GTA - Affecter des ressources{% endblock %}
+
+{% block body %}
+
+<h1>Affecter des ressources</h1>
+<p>Sélectionnez toutes les ressources à attribuer à cette tâche :</p>
+<p>{{ task.title }}</p>
+
+<form action="{{ path('app_task_assign_resources', { 'id': task.id_task }) }}" method="POST">
+    <input type="hidden" name="id" value="{{ task.id_task }}">
+
+    <table>
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Sélectionner</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for resource in resources %}
+                <tr>
+                    <td>{{ resource.id_resource }}</td>
+                    <td>{{ resource.name }}</td>
+                    <td>{{ resource.first_name }}</td>
+                    <td><input type="checkbox" name="resources_ids[]" value="{{ resource.id_resource }}"></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <button type="submit" class="btn">Affecter les ressources sélectionnées</button>
+</form>
+
+<a href="{{ path('app_task') }}" class="btn">Retour</a>
+
+{% endblock %}

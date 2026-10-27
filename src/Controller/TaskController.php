@@ -33,6 +33,30 @@ final class TaskController extends AbstractController
         ]);
     }
 
+    /**
+     * Route for the assign resources to a task page.
+     * @param int $id retrieve the selected ID of the task
+     * @param Request $request object that allows you to retrieve an HTTP request
+     * @param Task $task request the task model
+     * @return Response returns the page with the data
+     */
+    #[Route('/task/assign_resources/{id}', name: 'app_task_assign_resources')]
+    public function assignResource(int $id, Request $request, Task $task): Response
+    {
+        if ($request->isMethod('POST')) {
+            $task->assignResources($request->request->all(), $request->request->all('resources_ids'));
+            return $this->redirectToRoute('app_task');
+        }
+
+        $taskInfo = $task->readTask($id);
+        $resourceList = $task->readAllResources();
+
+        return $this->render('task/assign_resources.html.twig', [
+            'task' => $taskInfo,
+            'resources' => $resourceList
+        ]);
+    }
+
 
     // ============================== READ ==============================
     /**

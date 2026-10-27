@@ -33,6 +33,7 @@
                     <td>{{ task.name ?? 'Aucun' }}</td>
                     <td><input type="checkbox" name="tasks_ids[]" value="{{ task.id_task }}"></td>
                     <td>
+                        <a href="{{ path('app_task_assign_resources', {'id': task.id_task}) }}" class="btn action">Affecter des ressources</a>
                         <a href="{{ path('app_task_update', {'id': task.id_task}) }}" class="btn action">Modifier</a>
                     </td>
                 </tr>
