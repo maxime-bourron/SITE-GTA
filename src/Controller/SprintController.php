@@ -51,6 +51,29 @@ final class SprintController extends AbstractController
     }
 
 
+    // ============================== UPDATE ==============================
+    /**
+     * Route for the sprint update page.
+     * @param int $id retrieve the selected ID to be modified
+     * @param Request $request object that allows you to retrieve an HTTP request
+     * @param Sprint $sprint request the sprint model
+     * @return Response returns the page with the data
+     */
+    #[Route('/sprint/update/{id}', name: 'app_sprint_update')]
+    public function update(int $id, Request $request, Sprint $sprint): Response
+    {
+        if ($request->isMethod('POST')) {
+            $sprint->updateSprint($request->request->all());
+            return $this->redirectToRoute('app_sprint');
+        }
+
+        $sprintInfo = $sprint->readSprint($id);
+        return $this->render('sprint/update.html.twig', [
+            'sprint' => $sprintInfo
+        ]);
+    }
+
+
     // ============================== ARCHIVE ==============================
     /**
      * Route for sprints archiving.

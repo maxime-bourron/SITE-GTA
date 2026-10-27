@@ -55,6 +55,38 @@ class Sprint
         return $stmt->fetchAll();
     }
 
+    /**
+     * Function that retrieves sprint and information.
+     * @param int $id retrieve the selected ID to be modified
+     * @return array returns the array of sprint values
+     */
+    public function readSprint(int $id): array
+    {
+        $stmt = $this->database->getPdo()->prepare('SELECT * FROM tp6_sprint WHERE id_sprint = :id');
+        $stmt->execute(['id' => $id]);
+
+        return $stmt->fetch();
+    }
+
+
+    // ============================== UPDATE ==============================
+    /**
+     * Function that allows for the update of a sprint.
+     * @param array $data retrieve the form data
+     * @return bool returns whether the query was successful.
+     */
+    public function updateSprint(array $data): bool
+    {
+        $stmt = $this->database->getPdo()->prepare("UPDATE tp6_sprint SET name = :name, start_date = :start_date, end_date = :end_date WHERE id_sprint = :id_sprint");
+
+        return $stmt->execute([
+            'name'=> $data['name'],
+            'start_date'=> $data['start_date'],
+            'end_date'=> $data['end_date'],
+            'id_sprint'=> $data['id']
+        ]);
+    }
+
 
     // ============================== ARCHIVE ==============================
     /**
