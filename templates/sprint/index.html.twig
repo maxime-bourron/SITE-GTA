@@ -31,6 +31,7 @@
                     <td>{% if sprint.is_archived == "0" %} Non {% else %} Oui {% endif %}</td>
                     <td>{% if not sprint.is_archived %}<input type="checkbox" name="sprints_ids[]" value="{{ sprint.id_sprint }}">{% endif %}</td>
                     <td>
+                        <a href="{{ path('app_sprint_assign_tasks', {'id': sprint.id_sprint}) }}" class="btn action">Affecter des tâches</a>
                         <a href="{{ path('app_sprint_update', {'id': sprint.id_sprint}) }}" class="btn action">Modifier</a>
                         <a href="#" class="btn action">Workflow</a>
                     </td>

@@ -68,6 +68,20 @@ class Sprint
         return $stmt->fetch();
     }
 
+    /**
+     * Function that retrieves all tasks.
+     * @return array returns the array of task values
+     */
+    public function readAllTasks(): array
+    {
+        $stmt = $this->database->getPdo()->query("SELECT tp6_task.id_task,
+                                                         tp6_task.title
+                                                  FROM tp6_task
+                                                  ORDER BY id_task ASC");
+
+        return $stmt->fetchAll();
+    }
+
 
     // ============================== UPDATE ==============================
     /**
@@ -85,6 +99,27 @@ class Sprint
             'end_date'=> $data['end_date'],
             'id_sprint'=> $data['id']
         ]);
+    }
+
+    /**
+     * Function that allows tasks to be assigned to a sprint.
+     * @param array $data retrieve the form data
+     * @param array $ids retrieve the list of selected IDs
+     * @return bool returns whether the query was successful.
+     */
+    public function assignTasks(array $data, array $ids): bool
+    {
+        if (empty($ids)) return false;
+
+        $stmt = $this->database->getPdo()->prepare("UPDATE tp6_task SET id_sprint = :id_sprint WHERE id_task = :id_task");
+
+        foreach ($ids as $id) {
+            $stmt->execute([
+                'id_sprint'=> $data['id'],
+                'id_task'=> $id
+            ]);
+        }
+        return true;
     }
 
 

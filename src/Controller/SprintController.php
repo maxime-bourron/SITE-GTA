@@ -73,6 +73,30 @@ final class SprintController extends AbstractController
         ]);
     }
 
+    /**
+     * Route for the assign tasks to a sprint page.
+     * @param int $id retrieve the selected ID of the sprint
+     * @param Request $request object that allows you to retrieve an HTTP request
+     * @param Sprint $sprint request the sprint model
+     * @return Response returns the page with the data
+     */
+    #[Route('/sprint/assign_tasks/{id}', name: 'app_sprint_assign_tasks')]
+    public function assignTask(int $id, Request $request, Sprint $sprint): Response
+    {
+        if ($request->isMethod('POST')) {
+            $sprint->assignTasks($request->request->all(), $request->request->all('tasks_ids'));
+            return $this->redirectToRoute('app_sprint');
+        }
+
+        $sprintInfo = $sprint->readSprint($id);
+        $taskList = $sprint->readAllTasks();
+
+        return $this->render('sprint/assign_tasks.html.twig', [
+            'sprint' => $sprintInfo,
+            'tasks' => $taskList
+        ]);
+    }
+
 
     // ============================== ARCHIVE ==============================
     /**
