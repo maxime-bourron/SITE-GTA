@@ -73,6 +73,30 @@ final class UserStoryController extends AbstractController
         ]);
     }
 
+    /**
+     * Route for the assign tasks to a user story page.
+     * @param int $id retrieve the selected ID of the user story
+     * @param Request $request object that allows you to retrieve an HTTP request
+     * @param UserStory $userStory request the user story model
+     * @return Response returns the page with the data
+     */
+    #[Route('/user_story/assign_tasks/{id}', name: 'app_user_story_assign_tasks')]
+    public function assignTask(int $id, Request $request, UserStory $userStory): Response
+    {
+        if ($request->isMethod('POST')) {
+            $userStory->assignTasks($request->request->all(), $request->request->all('tasks_ids'));
+            return $this->redirectToRoute('app_user_story');
+        }
+
+        $userStoryInfo = $userStory->readUserStory($id);
+        $taskList = $userStory->readAllTasks();
+
+        return $this->render('user_story/assign_tasks.html.twig', [
+            'userStory' => $userStoryInfo,
+            'tasks' => $taskList
+        ]);
+    }
+
 
     // ============================== DELETE ==============================
     /**

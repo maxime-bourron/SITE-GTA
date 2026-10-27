@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}GTA - Affecter des tâches{% endblock %}
+
+{% block body %}
+
+<h1>Affecter des tâches</h1>
+<p>Sélectionnez toutes les tâches à attribuer à cette user story :</p>
+<p>{{ userStory.description }}</p>
+
+<form action="{{ path('app_user_story_assign_tasks', { 'id': userStory.id_user_story }) }}" method="POST">
+    <input type="hidden" name="id" value="{{ userStory.id_user_story }}">
+
+    <table>
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Titre</th>
+                <th>Sélectionner</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+                <tr>
+                    <td>{{ task.id_task }}</td>
+                    <td>{{ task.title }}</td>
+                    <td><input type="checkbox" name="tasks_ids[]" value="{{ task.id_task }}"></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <button type="submit" class="btn">Affecter les tâches sélectionnées</button>
+</form>
+
+<a href="{{ path('app_user_story') }}" class="btn">Retour</a>
+
+{% endblock %}
