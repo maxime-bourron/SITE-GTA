@@ -116,6 +116,24 @@ final class SprintController extends AbstractController
         ]);
     }
 
+    /**
+     * Route for updating the status of a task from the workflow.
+     * @param Request $request object that allows you to retrieve an HTTP request
+     * @param Task $task request the task model
+     * @return Response redirects to the sprint workflow
+     */
+    #[Route('/task/update_status', name: 'app_task_update_status', methods: ['POST'])]
+    public function updateStatus(Request $request, Task $task): Response
+    {
+        // Update the status of the task
+        $task->updateStatus($request->request->get('id_task'), $request->request->get('status'));
+
+        // Go back to the workflow of the sprint
+        return $this->redirectToRoute('app_sprint_workflow', [
+            'id' => $request->request->get('id_sprint')
+        ]);
+    }
+
 
     // ============================== ARCHIVE ==============================
     /**

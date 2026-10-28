@@ -149,6 +149,22 @@ class Task
         ]);
     }
 
+    /**
+     * Function that allows for the update of the status of a task.
+     * @param int $idTask retrieve the ID of the task
+     * @param string $status retrieve the new status
+     * @return bool returns whether the query was successful.
+     */
+    public function updateStatus(int $idTask, string $status): bool
+    {
+        $stmt = $this->database->getPdo()->prepare("UPDATE tp6_task SET status = :status WHERE id_task = :id_task");
+
+        return $stmt->execute([
+            'status'  => $status,
+            'id_task' => $idTask
+        ]);
+    }
+
 
     // ============================== DELETE ==============================
     /**

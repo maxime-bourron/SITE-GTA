@@ -24,6 +24,18 @@
                         {% if task.id_user_story == userStory.id_user_story and task.status == status %}
                             <div class="task">
                                 {{ task.title }}
+                                <form action="{{ path('app_task_update_status') }}" method="POST">
+                                    <input type="hidden" name="id_task" value="{{ task.id_task }}">
+                                    <input type="hidden" name="id_sprint" value="{{ sprint.id_sprint }}">
+
+                                    <select name="status" onchange="this.form.submit()">
+                                        {% for option in statuses %}
+                                            <option value="{{ option }}" {% if option == task.status %}selected{% endif %}>
+                                                {{ option }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </form>
                             </div>
                         {% endif %}
                     {% endfor %}
@@ -40,6 +52,18 @@
                     {% if task.id_user_story is null and task.status == status %}
                         <div class="task">
                             {{ task.title }}
+                            <form action="{{ path('app_task_update_status') }}" method="POST">
+                                <input type="hidden" name="id_task" value="{{ task.id_task }}">
+                                <input type="hidden" name="id_sprint" value="{{ sprint.id_sprint }}">
+
+                                <select name="status" onchange="this.form.submit()">
+                                    {% for option in statuses %}
+                                        <option value="{{ option }}" {% if option == task.status %}selected{% endif %}>
+                                            {{ option }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </form>
                         </div>
                     {% endif %}
                 {% endfor %}
