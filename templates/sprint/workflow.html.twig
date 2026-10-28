@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}GTA - Workflow{% endblock %}
+
+{% block body %}
+
+<h1>Workflow - {{ sprint.name }}</h1>
+<p>{{ sprint.start_date|date('d/m/Y') }} - {{ sprint.end_date|date('d/m/Y') }}</p>
+
+<table class="workflow">
+    <tr>
+        <th>User story</th>
+        {% for status in statuses %}
+            <th>{{ status }}</th>
+        {% endfor %}
+    </tr>
+
+    {% for userStory in userStories %}
+        <tr>
+            <td>{{ userStory.description }}</td>
+            {% for status in statuses %}
+                <td>
+                    {% for task in tasks %}
+                        {% if task.id_user_story == userStory.id_user_story and task.status == status %}
+                            <div class="task">
+                                {{ task.title }}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </td>
+            {% endfor %}
+
+        </tr>
+    {% endfor %}
+    <tr>
+        <td>Sans story</td>
+        {% for status in statuses %}
+            <td>
+                {% for task in tasks %}
+                    {% if task.id_user_story is null and task.status == status %}
+                        <div class="task">
+                            {{ task.title }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </td>
+        {% endfor %}
+    </tr>
+</table>
+
+<a href="{{ path('app_sprint') }}" class="btn">Retour</a>
+
+{% endblock %}

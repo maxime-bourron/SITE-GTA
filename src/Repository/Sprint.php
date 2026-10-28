@@ -82,6 +82,40 @@ class Sprint
         return $stmt->fetchAll();
     }
 
+    /**
+     * Function that retrieves the tasks of the sprint.
+     * @param int $id retrieve the selected ID of the sprint
+     * @return array returns the array of task values
+     */
+    public function readTasksBySprint(int $id): array
+    {
+        $stmt = $this->database->getPdo()->prepare("SELECT *
+                                                    FROM tp6_task
+                                                    WHERE id_sprint = :id
+                                                    ORDER BY id_user_story");
+        $stmt->execute(['id' => $id]);
+
+        return $stmt->fetchAll();
+    }
+
+    /**
+     * Function that retrieves the user stories of the sprint.
+     * @param int $id retrieve the selected ID of the sprint
+     * @return array returns the array of user story values
+     */
+    public function readUserStoriesBySprint(int $id): array
+    {
+        $stmt = $this->database->getPdo()->prepare("SELECT DISTINCT tp6_user_story.id_user_story,
+                                                                    tp6_user_story.description
+                                                    FROM tp6_user_story
+                                                    JOIN tp6_task ON tp6_task.id_user_story = tp6_user_story.id_user_story
+                                                    WHERE tp6_task.id_sprint = :id
+                                                    ORDER BY tp6_user_story.id_user_story");
+        $stmt->execute(['id' => $id]);
+
+        return $stmt->fetchAll();
+    }
+
 
     // ============================== UPDATE ==============================
     /**

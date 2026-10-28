@@ -33,7 +33,7 @@
                     <td>
                         <a href="{{ path('app_sprint_assign_tasks', {'id': sprint.id_sprint}) }}" class="btn action">Affecter des tâches</a>
                         <a href="{{ path('app_sprint_update', {'id': sprint.id_sprint}) }}" class="btn action">Modifier</a>
-                        <a href="#" class="btn action">Workflow</a>
+                        <a href="{{ path('app_sprint_workflow', {'id': sprint.id_sprint}) }}" class="btn action">Workflow</a>
                     </td>
                 </tr>
             {% endfor %}

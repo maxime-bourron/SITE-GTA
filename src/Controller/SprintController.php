@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Repository\Sprint;
+use App\Repository\Task;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Request;
@@ -47,6 +48,24 @@ final class SprintController extends AbstractController
         // Returns the data to the template for display.
         return $this->render('sprint/index.html.twig', [
             'sprints' => $sprintsList,
+        ]);
+    }
+
+    /**
+     * Route for the sprint workflow page.
+     * @param int $id retrieve the selected ID of the sprint
+     * @param Sprint $sprint request the sprint model
+     * @param Task $task request the task model
+     * @return Response returns the page with the data
+     */
+    #[Route('/workflow/{id}', name: 'app_sprint_workflow')]
+    public function workflow(int $id, Sprint $sprint, Task $task): Response
+    {
+        return $this->render('sprint/workflow.html.twig', [
+            'sprint' => $sprint->readSprint($id),
+            'userStories' => $sprint->readUserStoriesBySprint($id),
+            'tasks' => $sprint->readTasksBySprint($id),
+            'statuses' => $task->readAllStatuses()
         ]);
     }
 
