@@ -56,9 +56,9 @@ class UserStory
     /**
      * Function that retrieves user story and information.
      * @param int $id retrieve the selected ID to be modified
-     * @return array returns the array of user story values
+     * @return array|false returns the array of user story values or false if the user story does not exist
      */
-    public function readUserStory(int $id): array
+    public function readUserStory(int $id): array|false
     {
         $stmt = $this->database->getPdo()->prepare('SELECT * FROM tp6_user_story WHERE id_user_story = :id');
         $stmt->execute(['id' => $id]);

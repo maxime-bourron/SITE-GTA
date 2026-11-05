@@ -62,6 +62,11 @@ final class UserStoryController extends AbstractController
     #[Route('/user_story/update/{id}', name: 'app_user_story_update')]
     public function update(int $id, Request $request, UserStory $userStory): Response
     {
+        $userStoryIdExists = $userStory->readUserStory($id);
+        if (!$userStoryIdExists) {
+            return $this->redirectToRoute('app_user_story');
+        }
+
         if ($request->isMethod('POST')) {
             $userStory->updateUserStory($request->request->all());
             return $this->redirectToRoute('app_user_story');
@@ -83,6 +88,11 @@ final class UserStoryController extends AbstractController
     #[Route('/user_story/assign_tasks/{id}', name: 'app_user_story_assign_tasks')]
     public function assignTask(int $id, Request $request, UserStory $userStory): Response
     {
+        $userStoryIdExists = $userStory->readUserStory($id);
+        if (!$userStoryIdExists) {
+            return $this->redirectToRoute('app_user_story');
+        }
+
         if ($request->isMethod('POST')) {
             $userStory->assignTasks($request->request->all(), $request->request->all('tasks_ids'));
             return $this->redirectToRoute('app_user_story');
