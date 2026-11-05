@@ -91,7 +91,7 @@ class Task
     /**
      * Function that retrieves task and information.
      * @param int $id retrieve the selected ID to be modified
-     * @return array|false returns the array of task values or false if the task does
+     * @return array|false returns the array of task values or false if the task does not exist
      */
     public function readTask(int $id): array|false
     {
