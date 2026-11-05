@@ -80,7 +80,7 @@ class Sprint
                                                          tp6_sprint.name
                                                   FROM tp6_task
                                                   LEFT JOIN tp6_sprint ON tp6_task.id_sprint = tp6_sprint.id_sprint
-                                                  ORDER BY id_task ASC");
+                                                  ORDER BY name, id_task ASC");
 
         return $stmt->fetchAll();
     }
