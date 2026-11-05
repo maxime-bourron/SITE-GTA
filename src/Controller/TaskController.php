@@ -43,6 +43,11 @@ final class TaskController extends AbstractController
     #[Route('/task/assign_resources/{id}', name: 'app_task_assign_resources')]
     public function assignResource(int $id, Request $request, Task $task): Response
     {
+        $taskIdExists = $task->readTask($id);
+        if (!$taskIdExists) {
+            return $this->redirectToRoute('app_task');
+        }
+
         if ($request->isMethod('POST')) {
             $task->assignResources($request->request->all(), $request->request->all('resources_ids'));
             return $this->redirectToRoute('app_task');
@@ -90,6 +95,11 @@ final class TaskController extends AbstractController
     #[Route('/task/update/{id}', name: 'app_task_update')]
     public function update(int $id, Request $request, Task $task): Response
     {
+        $taskIdExists = $task->readTask($id);
+        if (!$taskIdExists) {
+            return $this->redirectToRoute('app_task');
+        }
+
         if ($request->isMethod('POST')) {
             $task->updateTask($request->request->all());
             return $this->redirectToRoute('app_task');

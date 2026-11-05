@@ -91,9 +91,9 @@ class Task
     /**
      * Function that retrieves task and information.
      * @param int $id retrieve the selected ID to be modified
-     * @return array returns the array of task values
+     * @return array|false returns the array of task values or false if the task does
      */
-    public function readTask(int $id): array
+    public function readTask(int $id): array|false
     {
         $stmt = $this->database->getPdo()->prepare('SELECT * FROM tp6_task WHERE id_task = :id');
         $stmt->execute(['id' => $id]);
