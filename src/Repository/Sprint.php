@@ -58,9 +58,9 @@ class Sprint
     /**
      * Function that retrieves sprint and information.
      * @param int $id retrieve the selected ID to be modified
-     * @return array returns the array of sprint values
+     * @return array|false returns the array of sprint values or false if the sprint does not exist
      */
-    public function readSprint(int $id): array
+    public function readSprint(int $id): array|false
     {
         $stmt = $this->database->getPdo()->prepare('SELECT * FROM tp6_sprint WHERE id_sprint = :id');
         $stmt->execute(['id' => $id]);

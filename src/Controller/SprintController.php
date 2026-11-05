@@ -61,6 +61,11 @@ final class SprintController extends AbstractController
     #[Route('/workflow/{id}', name: 'app_sprint_workflow')]
     public function workflow(int $id, Sprint $sprint, Task $task): Response
     {
+        $sprintIdExists = $sprint->readSprint($id);
+        if (!$sprintIdExists) {
+            return $this->redirectToRoute('app_sprint');
+        }
+
         return $this->render('sprint/workflow.html.twig', [
             'sprint' => $sprint->readSprint($id),
             'userStories' => $sprint->readUserStoriesBySprint($id),
@@ -81,6 +86,11 @@ final class SprintController extends AbstractController
     #[Route('/sprint/update/{id}', name: 'app_sprint_update')]
     public function update(int $id, Request $request, Sprint $sprint): Response
     {
+        $sprintIdExists = $sprint->readSprint($id);
+        if (!$sprintIdExists) {
+            return $this->redirectToRoute('app_sprint');
+        }
+
         if ($request->isMethod('POST')) {
             $sprint->updateSprint($request->request->all());
             return $this->redirectToRoute('app_sprint');
@@ -102,6 +112,11 @@ final class SprintController extends AbstractController
     #[Route('/sprint/assign_tasks/{id}', name: 'app_sprint_assign_tasks')]
     public function assignTask(int $id, Request $request, Sprint $sprint): Response
     {
+        $sprintIdExists = $sprint->readSprint($id);
+        if (!$sprintIdExists) {
+            return $this->redirectToRoute('app_sprint');
+        }
+
         if ($request->isMethod('POST')) {
             $sprint->assignTasks($request->request->all(), $request->request->all('tasks_ids'));
             return $this->redirectToRoute('app_sprint');
