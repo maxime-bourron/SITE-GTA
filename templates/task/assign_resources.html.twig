@@ -26,7 +26,11 @@
                     <td>{{ resource.id_resource }}</td>
                     <td>{{ resource.name }}</td>
                     <td>{{ resource.first_name }}</td>
-                    <td><input type="checkbox" name="resources_ids[]" value="{{ resource.id_resource }}"></td>
+                    {% if resource.id_resource in assignedResources %}
+                        <td><input type="checkbox" name="resources_ids[]" value="{{ resource.id_resource }}" checked></td>
+                    {% else %}
+                        <td><input type="checkbox" name="resources_ids[]" value="{{ resource.id_resource }}"></td>
+                    {% endif %}
                 </tr>
             {% endfor %}
         </tbody>

@@ -50,10 +50,12 @@ final class TaskController extends AbstractController
 
         $taskInfo = $task->readTask($id);
         $resourceList = $task->readAllResources();
+        $assignedResources = $task->readAssignedResourcesIds($id);
 
         return $this->render('task/assign_resources.html.twig', [
             'task' => $taskInfo,
-            'resources' => $resourceList
+            'resources' => $resourceList,
+            'assignedResources' => $assignedResources
         ]);
     }
 

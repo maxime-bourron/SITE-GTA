@@ -130,6 +130,19 @@ class Task
         return $stmt->fetchAll();
     }
 
+    /**
+     * Function that retrieves the IDs of the resources assigned to a task.
+     * @param int $idTask retrieve the ID of the task
+     * @return array returns the array of resource IDs
+     */
+    public function readAssignedResourcesIds(int $idTask): array
+    {
+        $stmt = $this->database->getPdo()->prepare("SELECT id_resource FROM tp6_task_resource WHERE id_task = :id_task");
+        $stmt->execute(['id_task' => $idTask]);
+
+        return array_column($stmt->fetchAll(), 'id_resource');
+    }
+
 
     // ============================== UPDATE ==============================
     /**
