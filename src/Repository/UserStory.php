@@ -73,9 +73,12 @@ class UserStory
     public function readAllTasks(): array
     {
         $stmt = $this->database->getPdo()->query("SELECT tp6_task.id_task,
-                                                         tp6_task.title
+                                                         tp6_task.title,
+                                                         tp6_task.status,
+                                                         tp6_user_story.description AS description_user_story
                                                   FROM tp6_task
-                                                  ORDER BY id_task ASC");
+                                                  LEFT JOIN tp6_user_story ON tp6_task.id_user_story = tp6_user_story.id_user_story
+                                                  ORDER BY description_user_story, id_task ASC");
 
         return $stmt->fetchAll();
     }
