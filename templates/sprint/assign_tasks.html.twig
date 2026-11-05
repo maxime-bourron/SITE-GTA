@@ -14,16 +14,18 @@
     <table>
         <thead>
             <tr>
-                <th>N°</th>
                 <th>Titre</th>
+                <th>Statut</th>
+                <th>Sprint</th>
                 <th>Sélectionner</th>
             </tr>
         </thead>
         <tbody>
             {% for task in tasks %}
                 <tr>
-                    <td>{{ task.id_task }}</td>
                     <td>{{ task.title }}</td>
+                    <td>{{ task.status }}</td>
+                    <td>{{ task.name ?? 'Aucun' }}</td>
                     <td><input type="checkbox" name="tasks_ids[]" value="{{ task.id_task }}"></td>
                 </tr>
             {% endfor %}

@@ -75,8 +75,11 @@ class Sprint
     public function readAllTasks(): array
     {
         $stmt = $this->database->getPdo()->query("SELECT tp6_task.id_task,
-                                                         tp6_task.title
+                                                         tp6_task.title,
+                                                         tp6_task.status,
+                                                         tp6_sprint.name
                                                   FROM tp6_task
+                                                  LEFT JOIN tp6_sprint ON tp6_task.id_sprint = tp6_sprint.id_sprint
                                                   ORDER BY id_task ASC");
 
         return $stmt->fetchAll();
